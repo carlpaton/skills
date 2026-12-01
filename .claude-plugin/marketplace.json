@@ -19,6 +19,18 @@
       ]
     },
     {
+      "name": "simple-sdlc",
+      "source": "./plugins/simple-sdlc",
+      "description": "A token-efficient SDLC: plan, build and test-deploy an issue through one pull request.",
+      "category": "workflow",
+      "keywords": [
+        "sdlc",
+        "workflow",
+        "planning",
+        "token-efficient"
+      ]
+    },
+    {
       "name": "infra",
       "source": "./plugins/infra",
       "description": "Scaffold Azure Terraform for a container web app or console worker, with optional blob, Foundry and PostgreSQL.",

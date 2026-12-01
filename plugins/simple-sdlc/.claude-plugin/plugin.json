@@ -1,0 +1,12 @@
+{
+  "name": "simple-sdlc",
+  "version": "0.1.0",
+  "description": "A token-efficient SDLC: plan, build and test-deploy an issue through one pull request, run in sequence with little human input.",
+  "author": {
+    "name": "Carl Paton",
+    "url": "https://github.com/carlpaton"
+  },
+  "repository": "https://github.com/carlpaton/skills",
+  "license": "MIT",
+  "keywords": ["sdlc", "workflow", "planning", "token-efficient"]
+}
