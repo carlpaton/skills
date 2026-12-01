@@ -9,7 +9,7 @@ Run `/deploy <issue-number>` once the parent issue is labelled `verified`. The s
 1. Checks the prerequisites: `gh`, a `verified` issue, and `docs/conventions/deployment.md`. If one is missing it tells you which skill to run first.
 2. **Checks review state:** lists every PR tied to the issue with its merge state, checks and unresolved comments. Any PR that has not been reviewed gets a review with the `/code-review` skill, following `REVIEW.md` if the repo has one. It never merges PRs.
 3. **Runs the pre-flight list** from the conventions and stops if a required item is not done.
-4. **Prepares the release:** writes `releases/<issue#>-<slug>.md` (from [template.md](template.md)), makes the version bump and changelog entry the conventions call for, and opens a PR for a human to merge.
+4. **Prepares the release:** writes `docs/sdlc/releases/<issue#>-<slug>.md` (from [template.md](template.md)), makes the version bump and changelog entry the conventions call for, and opens a PR for a human to merge.
 5. **Deploys one environment at a time**, in the conventions' order. Before each it says what will happen and how to undo it, and asks for approval for that environment and that run. Production also needs the project's own gate, such as required reviewers on a CI environment.
    - **Pipeline:** it triggers or follows the pipeline run.
    - **Manual:** it gives the exact steps and waits for you to confirm you ran them. It does not run them.
@@ -40,4 +40,5 @@ Run `/deploy <issue-number>` once the parent issue is labelled `verified`. The s
 
 - [SKILL.md](SKILL.md): the skill's instructions for Claude
 - [template.md](template.md): the release record template
+- [../_shared/doc-paths.md](../_shared/doc-paths.md): where the documents live, shared by the skills
 - [../_shared/gh-prereq.md](../_shared/gh-prereq.md): the `gh` prerequisite check shared by the skills

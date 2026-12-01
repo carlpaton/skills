@@ -11,7 +11,7 @@ Run `/design <issue-number>`. The skill:
 3. **Clarifies:** asks questions where requirements or design are ambiguous, in the terminal or as an issue comment for the requester. Unresolved questions go into the spec as blocking or non-blocking.
 4. **Specifies:** writes numbered, testable requirements with acceptance criteria, then the design. Where the design deviates from a convention it proposes a decision record with the reason.
 5. **Checks traceability:** every in-scope intent item maps to a requirement and back.
-6. Writes `spec/<issue#>-<slug>.md` (from [template.md](template.md)) on a branch, opens a PR, and comments the link on the issue.
+6. Writes `docs/sdlc/spec/<issue#>-<slug>.md` (from [template.md](template.md)) on a branch, opens a PR, and comments the link on the issue.
 7. **Review:** the product owner reviews the requirements and a technical reviewer reviews the design. A spec with a blocking open question stays `draft` and must not be merged. After a merge the issue is labelled `designed`. A closed PR is explained on the issue.
 
 ## The file wins
@@ -36,4 +36,5 @@ Design specifies the work. It does not break it into tasks or write code, which 
 
 - [SKILL.md](SKILL.md): the skill's instructions for Claude
 - [template.md](template.md): the spec file template
+- [../_shared/doc-paths.md](../_shared/doc-paths.md): where the documents live, shared by the skills
 - [../_shared/gh-prereq.md](../_shared/gh-prereq.md): the `gh` prerequisite check shared by the skills

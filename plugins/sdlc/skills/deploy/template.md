@@ -27,7 +27,7 @@ Anything that differs from the spec, with the decision record. Write "none" if n
 
 | Item | Status |
 |------|--------|
-| Verification passed (`verification/<number>-<slug>.md`) | done |
+| Verification passed (`docs/sdlc/verification/<number>-<slug>.md`) | done |
 
 ## Rollback
 
@@ -43,6 +43,6 @@ One row per environment, in order. Filled in as each completes.
 
 ## Sources
 
-- Intent: `intent/<number>-<slug>.md`
-- Verification: `verification/<number>-<slug>.md`
+- Intent: `docs/sdlc/intent/<number>-<slug>.md`
+- Verification: `docs/sdlc/verification/<number>-<slug>.md`
 - Issue: #<number>

@@ -17,7 +17,7 @@ A plugin cannot install the issue forms. Copy [`.github/ISSUE_TEMPLATE/`](../../
 
 Draft list to iterate on. Add, remove, reorder or rename freely. Each step is implemented by whichever mechanism fits best, which may be a skill, a subagent, a hook, an MCP server or a mix.
 
-The steps follow Anthropic's AI-native SDLC playbook (see [Sources](#sources)). Each step hands off to the next through a committed markdown file, so every stage is reviewable and machine-readable.
+The steps follow Anthropic's AI-native SDLC playbook (see [Sources](#sources)). Each step hands off to the next through a committed markdown file, so every stage is reviewable and machine-readable. These files live under `docs/sdlc/`. For a project that still has them in the repo root, the skills offer to move them (see [doc-paths.md](skills/_shared/doc-paths.md)).
 
 ```mermaid
 flowchart TD
@@ -40,12 +40,12 @@ Handing work forward is gated by a human approval: a merged PR, a label on the p
 | # | Step | Purpose | Output | Mechanisms | Command and when to run it |
 |---|------|---------|--------|------------|------------------------|
 | 0 | [Setup](skills/setup/README.md) | Once per project: record how the code will be built (architecture, testing, conventions) for a new or existing code base | `docs/conventions/`, `docs/decisions/`, `CLAUDE.md` | [`/setup`](skills/setup/README.md) skill, stack profiles | `/setup` once per project, and again when the foundations change |
-| 1 | [Plan](skills/plan/README.md) | Capture the idea, problem and scope, and choose the [fast or full path](#fast-and-full-paths) | `intent/<issue#>-<slug>.md` | Issue form, [`/issue`](skills/issue/README.md) and [`/plan`](skills/plan/README.md) skills | `/issue`, then `/plan <issue>`, when someone has an idea or request |
-| 2 | [Design](skills/design/README.md) | Full path only: turn the approved intent into requirements and design, with a clarify pass to resolve ambiguity. Skipped on the fast path. | `spec/<issue#>-<slug>.md`, decision records | [`/design`](skills/design/README.md) skill | `/design <issue>` when the intent is accepted and on the full path |
-| 3 | [Build](skills/build/README.md) | Break the spec (or fast-path intent) into tasks and get the plan approved before coding, then implement one task per PR | `tasks/<issue#>-<slug>.md`, task issues, code | [`/build`](skills/build/README.md) skill | `/build <issue>` when the spec (or fast-path intent) is accepted |
-| 4 | [Test](skills/test/README.md) | Verify the built work meets every requirement as a whole, with evidence from a fresh-context verifier; add missing acceptance tests and raise issues for failures | `verification/<issue#>-<slug>.md`, acceptance tests, bug issues | [`/test`](skills/test/README.md) skill | `/test <issue>` when the parent issue is labelled `built` |
-| 5 | [Deploy](skills/deploy/README.md) | Check readiness and review state, prepare the release, and walk the project's deployment procedure with explicit human approval at every environment | `releases/<issue#>-<slug>.md`, reviewed PRs, release | [`/deploy`](skills/deploy/README.md) skill, `/code-review`, `REVIEW.md` | `/deploy <issue>` when the parent issue is labelled `verified` |
-| 6 | [Maintain](skills/maintain/README.md) | Investigate signals from live systems read-only, triage them (fix now, schedule, dismiss), write them back as issues for Plan, and learn from incidents | issues (feed step 1), `incidents/<date>-<slug>.md`, convention updates | [`/maintain`](skills/maintain/README.md) skill, `/issue` | `/maintain` when a live system raises a signal. Findings come back through step 1. |
+| 1 | [Plan](skills/plan/README.md) | Capture the idea, problem and scope, and choose the [fast or full path](#fast-and-full-paths) | `docs/sdlc/intent/<issue#>-<slug>.md` | Issue form, [`/issue`](skills/issue/README.md) and [`/plan`](skills/plan/README.md) skills | `/issue`, then `/plan <issue>`, when someone has an idea or request |
+| 2 | [Design](skills/design/README.md) | Full path only: turn the approved intent into requirements and design, with a clarify pass to resolve ambiguity. Skipped on the fast path. | `docs/sdlc/spec/<issue#>-<slug>.md`, decision records | [`/design`](skills/design/README.md) skill | `/design <issue>` when the intent is accepted and on the full path |
+| 3 | [Build](skills/build/README.md) | Break the spec (or fast-path intent) into tasks and get the plan approved before coding, then implement one task per PR | `docs/sdlc/tasks/<issue#>-<slug>.md`, task issues, code | [`/build`](skills/build/README.md) skill | `/build <issue>` when the spec (or fast-path intent) is accepted |
+| 4 | [Test](skills/test/README.md) | Verify the built work meets every requirement as a whole, with evidence from a fresh-context verifier; add missing acceptance tests and raise issues for failures | `docs/sdlc/verification/<issue#>-<slug>.md`, acceptance tests, bug issues | [`/test`](skills/test/README.md) skill | `/test <issue>` when the parent issue is labelled `built` |
+| 5 | [Deploy](skills/deploy/README.md) | Check readiness and review state, prepare the release, and walk the project's deployment procedure with explicit human approval at every environment | `docs/sdlc/releases/<issue#>-<slug>.md`, reviewed PRs, release | [`/deploy`](skills/deploy/README.md) skill, `/code-review`, `REVIEW.md` | `/deploy <issue>` when the parent issue is labelled `verified` |
+| 6 | [Maintain](skills/maintain/README.md) | Investigate signals from live systems read-only, triage them (fix now, schedule, dismiss), write them back as issues for Plan, and learn from incidents | issues (feed step 1), `docs/sdlc/incidents/<date>-<slug>.md`, convention updates | [`/maintain`](skills/maintain/README.md) skill, `/issue` | `/maintain` when a live system raises a signal. Findings come back through step 1. |
 
 ### Fast and full paths
 
@@ -55,7 +55,7 @@ Not every change needs a separate design. Plan decides which path a piece of wor
 |---|---|---|
 | For | Small work with an obvious outcome | Anything else |
 | Steps | 0 once, then 1, 3, 4, 5, 6 | 0 once, then 1, 2, 3, 4, 5, 6 |
-| Spec | The intent itself, plus acceptance criteria | `spec/<issue#>-<slug>.md` from Design |
+| Spec | The intent itself, plus acceptance criteria | `docs/sdlc/spec/<issue#>-<slug>.md` from Design |
 
 Later steps read the spec if one exists, otherwise the intent. When in doubt Plan chooses full, and the product owner can change the path in the PR. See the [Plan README](skills/plan/README.md#fast-and-full-paths) for the criteria.
 

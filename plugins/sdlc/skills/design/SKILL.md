@@ -1,6 +1,6 @@
 ---
 name: design
-description: Step 2 of the SDLC. Turn an accepted intent into a spec (spec/<issue#>-<slug>.md) containing requirements, acceptance criteria and a design that follows the project's conventions, via a PR, or sync an existing spec when its intent or the conventions have changed. Use when given an issue number or intent file to design, or asked to check whether a spec has drifted.
+description: Step 2 of the SDLC. Turn an accepted intent into a spec (docs/sdlc/spec/<issue#>-<slug>.md) containing requirements, acceptance criteria and a design that follows the project's conventions, via a PR, or sync an existing spec when its intent or the conventions have changed. Use when given an issue number or intent file to design, or asked to check whether a spec has drifted.
 argument-hint: <issue-number>
 ---
 
@@ -10,15 +10,17 @@ Turn the accepted intent for issue `$ARGUMENTS` into a spec: what must be true (
 
 ## Prerequisites
 
+Follow [../_shared/doc-paths.md](../_shared/doc-paths.md) for where documents live.
+
 Follow [../_shared/gh-prereq.md](../_shared/gh-prereq.md) first. Then check, and stop with a clear message if either fails:
 
-1. `intent/<issue#>-*.md` exists on the default branch, meaning it was accepted in step 1. If not, tell the user to run `/plan <issue#>` first. Do not design from the raw issue.
+1. `docs/sdlc/intent/<issue#>-*.md` exists on the default branch, meaning it was accepted in step 1. If not, tell the user to run `/plan <issue#>` first. Do not design from the raw issue.
 2. `docs/conventions/` exists, meaning step 0 has run. If not, tell the user to run `/setup` first, because without it the design would rest on guesses about architecture and testing.
 3. The intent's front matter has `path: full`. If it says `path: fast`, the intent is the spec and no design is needed. Tell the user so and stop, unless they explicitly want a spec anyway. In that case, in the same PR set the intent's `path` to `full`, remove its acceptance criteria section, and move those criteria into the spec's requirements.
 
 ## Mode
 
-Look for `spec/<issue#>-*.md`.
+Look for `docs/sdlc/spec/<issue#>-*.md`.
 
 - Not found: **create mode**.
 - Found: **sync mode**.
@@ -30,7 +32,7 @@ Look for `spec/<issue#>-*.md`.
 3. **Write the requirements.** Derive them from the intent's goal and in-scope items. Give each an ID (`R1`, `R2`, ...), keep each testable, and give it acceptance criteria. Carry the intent's out-of-scope list over unchanged, and do not add scope. Cover non-functional requirements (security, performance, compliance, accessibility) where they apply.
 4. **Write the design.** The approach, the components and how they interact, the data model, interfaces, and user flows where there is a UI. Follow the conventions. Where the design must deviate from or extend a convention, say so in the spec and propose a decision record (`docs/decisions/NNNN-<slug>.md`) with the reason. Note rejected alternatives for significant choices.
 5. **Check traceability.** Every in-scope item in the intent maps to at least one requirement, and every requirement maps back to an intent item. Fix or flag gaps.
-6. **Write the file** `spec/<issue#>-<slug>.md` using [template.md](template.md). Set `status: draft` if any blocking open question remains, otherwise `status: ready`.
+6. **Write the file** `docs/sdlc/spec/<issue#>-<slug>.md` using [template.md](template.md). Set `status: draft` if any blocking open question remains, otherwise `status: ready`.
 7. **Open the PR.** On a branch `spec/<issue#>-<slug>`, commit the spec and any decision records, and open a PR that references the issue. Comment on the issue with the PR link.
 
 The product owner reviews the requirements, and a technical reviewer reviews the design. A spec with `status: draft` must not be merged. After a merge, label the issue `designed`, creating the label first if it does not exist (check with `gh label list`). If the PR is closed, say why on the issue.

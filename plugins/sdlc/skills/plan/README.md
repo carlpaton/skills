@@ -7,7 +7,7 @@ GitHub Issues are the intake and the repo holds the artifact. This step uses two
 3. **Clarify:** It asks questions where the request is ambiguous, in the terminal or as an issue comment for the requester.
 4. **Size:** One intent covers one deliverable or milestone. Too big gets split, overlapping issues get merged.
 5. **Choose the path:** It proposes **fast** or **full** (see below) and you confirm or override.
-6. **Generate:** It writes `intent/<issue#>-<slug>.md` (from [template.md](template.md)) on a branch and opens a PR, then comments the PR link on the issue.
+6. **Generate:** It writes `docs/sdlc/intent/<issue#>-<slug>.md` (from [template.md](template.md)) on a branch and opens a PR, then comments the PR link on the issue.
 7. **Accept:** The product owner merges to accept or closes the PR to reject. The issue is labelled `accepted` or closed with a reason.
 
 ## Fast and full paths
@@ -17,7 +17,7 @@ Not every change needs a separate design. The skill sets `path` in the intent's 
 | | Fast | Full |
 |---|---|---|
 | For | Small work with an obvious outcome | Anything else |
-| Spec | The intent itself, with an added acceptance criteria section | `spec/<issue#>-<slug>.md` from `/design` |
+| Spec | The intent itself, with an added acceptance criteria section | `docs/sdlc/spec/<issue#>-<slug>.md` from `/design` |
 | Step 2 | Skipped | Runs |
 | Step 3 reads | The intent | The spec (and the intent) |
 
@@ -41,5 +41,6 @@ Possible later tooling, not needed for v1: a GitHub Action that adds a `needs-sy
 - [SKILL.md](SKILL.md): the `/plan` skill's instructions for Claude
 - [template.md](template.md): the intent file template
 - [../issue/README.md](../issue/README.md): the `/issue` skill's docs, with [SKILL.md](../issue/SKILL.md) holding its instructions for Claude
+- [../_shared/doc-paths.md](../_shared/doc-paths.md): where the documents live, shared by the skills
 - [../_shared/gh-prereq.md](../_shared/gh-prereq.md): the `gh` prerequisite check shared by both skills
 - `.github/ISSUE_TEMPLATE/idea.yml`: the intake form, and the source of truth for the issue format

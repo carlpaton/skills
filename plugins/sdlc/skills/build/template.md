@@ -1,6 +1,6 @@
 ---
 issue: <number>
-source: spec/<number>-<slug>.md
+source: docs/sdlc/spec/<number>-<slug>.md
 title: <short title>
 status: draft
 ---
@@ -39,5 +39,5 @@ Every requirement (or acceptance criterion) maps to at least one task.
 
 ## Sources
 
-- Spec: `spec/<number>-<slug>.md`
+- Spec: `docs/sdlc/spec/<number>-<slug>.md`
 - Issue: #<number>

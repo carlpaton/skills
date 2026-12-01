@@ -6,13 +6,13 @@ Turns a spec (or a fast-path intent) into a reviewed task plan, then implements 
 
 Run `/build <issue-number>`. The skill works out which mode applies from the repo's state.
 
-**Plan mode** (no `tasks/` file yet):
+**Plan mode** (no `docs/sdlc/tasks/` file yet):
 
 1. Checks the prerequisites: `gh`, an accepted input (a `ready` spec on the [full path](../plan/README.md#fast-and-full-paths), or an intent with acceptance criteria on the fast path), and `docs/conventions/`. If one is missing it tells you which skill to run first.
 2. Reads the spec, conventions and decisions, and surveys existing code with a subagent.
 3. Breaks the work into tasks. Each has what to do, the requirements it satisfies, how it is verified, and its dependencies.
 4. Checks coverage: every requirement maps to a task and every task to a requirement. It adds no work the spec does not call for.
-5. Writes `tasks/<issue#>-<slug>.md` (from [template.md](template.md)), creates one GitHub task issue per task after you confirm the list, and links them to the parent issue.
+5. Writes `docs/sdlc/tasks/<issue#>-<slug>.md` (from [template.md](template.md)), creates one GitHub task issue per task after you confirm the list, and links them to the parent issue.
 6. Opens a PR with the plan. A human approves by merging, and the parent issue is labelled `planned`.
 
 **Implement mode** (plan merged): picks the next ready task, or the one you name, and for it:
@@ -48,4 +48,5 @@ Build writes the tests for each task alongside its code, as the conventions desc
 
 - [SKILL.md](SKILL.md): the skill's instructions for Claude
 - [template.md](template.md): the plan file template
+- [../_shared/doc-paths.md](../_shared/doc-paths.md): where the documents live, shared by the skills
 - [../_shared/gh-prereq.md](../_shared/gh-prereq.md): the `gh` prerequisite check shared by the skills

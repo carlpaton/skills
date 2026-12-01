@@ -1,6 +1,6 @@
 ---
 issue: <number>
-intent: intent/<number>-<slug>.md
+intent: docs/sdlc/intent/<number>-<slug>.md
 title: <short title>
 status: draft
 ---
@@ -77,6 +77,6 @@ Mark each as **blocking** or **non-blocking**. A spec with a blocking question s
 
 ## Sources
 
-- Intent: `intent/<number>-<slug>.md`
+- Intent: `docs/sdlc/intent/<number>-<slug>.md`
 - Issue: #<number>
 -

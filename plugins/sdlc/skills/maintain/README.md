@@ -11,7 +11,7 @@ Run `/maintain` with an issue number, a pasted alert or scan result, or a descri
 3. **States what is known:** impact, likely cause and the evidence, with guesses marked as guesses.
 4. **Triages:** proposes a severity and one outcome with reasons. **Fix now** for current or growing impact, **schedule** for real but not urgent, **dismiss** for a non-problem, duplicate or accepted risk. You decide, and a dismissal always records its reason.
 5. **Writes it back:** creates an issue with `/issue` (the Idea form, so [`/plan`](../plan/README.md) gets the usual structure) labelled `maintenance`, plus `urgent` for fix now. `urgent` means picked up first, not skipping approvals, review or verification.
-6. **Incidents:** after resolution, writes a blameless post-mortem to `incidents/<date>-<slug>.md` (from [template.md](template.md)) and raises each follow-up as an issue.
+6. **Incidents:** after resolution, writes a blameless post-mortem to `docs/sdlc/incidents/<date>-<slug>.md` (from [template.md](template.md)) and raises each follow-up as an issue.
 7. **Learns:** asks whether the cause was a gap the process should have caught, such as a missing convention, test or monitor. If so it proposes the change as a PR, and does not edit conventions without your agreement.
 
 ## Rules that matter
@@ -42,4 +42,5 @@ Version 1 is run by hand. The playbook describes automating the front of this st
 
 - [SKILL.md](SKILL.md): the skill's instructions for Claude
 - [template.md](template.md): the post-mortem template
+- [../_shared/doc-paths.md](../_shared/doc-paths.md): where the documents live, shared by the skills
 - [../_shared/gh-prereq.md](../_shared/gh-prereq.md): the `gh` prerequisite check shared by the skills

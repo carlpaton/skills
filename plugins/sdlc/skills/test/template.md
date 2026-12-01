@@ -1,6 +1,6 @@
 ---
 issue: <number>
-source: spec/<number>-<slug>.md
+source: docs/sdlc/spec/<number>-<slug>.md
 title: <short title>
 result: pass | fail | incomplete
 run: <date>
@@ -46,6 +46,6 @@ Only on a re-verification. Write "first run" otherwise.
 
 ## Sources
 
-- Spec: `spec/<number>-<slug>.md`
-- Plan: `tasks/<number>-<slug>.md`
+- Spec: `docs/sdlc/spec/<number>-<slug>.md`
+- Plan: `docs/sdlc/tasks/<number>-<slug>.md`
 - Issue: #<number>

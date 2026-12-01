@@ -11,7 +11,7 @@ Run `/test <issue-number>` once the parent issue is labelled `built`. The skill:
 3. **Runs the project's checks:** the full build, lint and test commands, recording the commands and results.
 4. **Fills gaps with tests:** for a criterion without an automated test that can have one, it writes an acceptance test (tests only, no product code) and opens a PR for review.
 5. **Verifies in a fresh context:** a subagent that has not seen the implementation exercises the remaining criteria and returns evidence and a pass, fail or could-not-check verdict for each.
-6. Writes `verification/<issue#>-<slug>.md` (from [template.md](template.md)) with the matrix, evidence, commands run and the overall result.
+6. Writes `docs/sdlc/verification/<issue#>-<slug>.md` (from [template.md](template.md)) with the matrix, evidence, commands run and the overall result.
 7. **Raises issues** for failures and gaps, after you confirm the list, linked to the parent. They are fixed through `/build`.
 8. Opens a PR with the report and comments the result on the parent issue. On a pass the parent is labelled `verified`.
 
@@ -39,4 +39,5 @@ After fixes, run `/test <issue-number>` again. The new report shows what changed
 
 - [SKILL.md](SKILL.md): the skill's instructions for Claude
 - [template.md](template.md): the verification report template
+- [../_shared/doc-paths.md](../_shared/doc-paths.md): where the documents live, shared by the skills
 - [../_shared/gh-prereq.md](../_shared/gh-prereq.md): the `gh` prerequisite check shared by the skills

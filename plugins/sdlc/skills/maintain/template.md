@@ -53,5 +53,5 @@ Each is an issue and, where relevant, a proposed change to the conventions, deci
 ## Sources
 
 - Alert or report:
-- Release: `releases/<number>-<slug>.md`
+- Release: `docs/sdlc/releases/<number>-<slug>.md`
 - Issue: #<number>

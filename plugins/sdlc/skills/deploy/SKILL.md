@@ -10,6 +10,8 @@ Get verified work released safely. This skill checks readiness, prepares the rel
 
 ## Prerequisites
 
+Follow [../_shared/doc-paths.md](../_shared/doc-paths.md) for where documents live.
+
 Follow [../_shared/gh-prereq.md](../_shared/gh-prereq.md) first. Then check, and stop with a clear message if any fails:
 
 1. The parent issue is labelled `verified`, meaning step 4 passed. If not, tell the user to run `/test <issue#>`.
@@ -19,7 +21,7 @@ Follow [../_shared/gh-prereq.md](../_shared/gh-prereq.md) first. Then check, and
 
 1. **Check review state.** List every PR tied to the parent issue (plan, tasks, tests, verification). For each, report whether it is merged, approved or open, whether checks are green, and whether review comments are unresolved. Any PR that has not had a review gets one: follow `REVIEW.md` if the repo has it, and use the `/code-review` skill. Do not merge PRs. That is for the humans.
 2. **Pre-flight.** Work through the pre-flight list in `docs/conventions/deployment.md`. Typical items are the verification report passing, migrations or scripts prepared, secrets and variables in place, and the rollback understood. Report each as done, not done or not applicable. Stop if a required item is not done.
-3. **Prepare the release.** Write `releases/<issue#>-<slug>.md` using [template.md](template.md): what changed in plain language (from the intent's goal and the requirements satisfied), the PRs included, any deviations from the spec, and the deployment and rollback steps for this release. Make the version bump and changelog entry the conventions call for. Open a PR with these on a branch `release/<issue#>-<slug>` and comment the link on the issue. A human merges it.
+3. **Prepare the release.** Write `docs/sdlc/releases/<issue#>-<slug>.md` using [template.md](template.md): what changed in plain language (from the intent's goal and the requirements satisfied), the PRs included, any deviations from the spec, and the deployment and rollback steps for this release. Make the version bump and changelog entry the conventions call for. Open a PR with these on a branch `release/<issue#>-<slug>` and comment the link on the issue. A human merges it.
 4. **Deploy, one environment at a time, in the order the conventions give.** Before each one:
    - Say exactly what will happen, where, and how it can be undone.
    - Ask for explicit approval for that environment and that run. An approval for one environment does not cover the next.

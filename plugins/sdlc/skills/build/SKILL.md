@@ -1,6 +1,6 @@
 ---
 name: build
-description: Step 3 of the SDLC. Turn a spec (or a fast-path intent) into a reviewed task plan (tasks/<issue#>-<slug>.md) with one GitHub task issue per task, then implement the tasks against the plan, one PR each. Also syncs the plan when its spec or intent has changed. Use when given an issue number to build, or a task issue to implement.
+description: Step 3 of the SDLC. Turn a spec (or a fast-path intent) into a reviewed task plan (docs/sdlc/tasks/<issue#>-<slug>.md) with one GitHub task issue per task, then implement the tasks against the plan, one PR each. Also syncs the plan when its spec or intent has changed. Use when given an issue number to build, or a task issue to implement.
 argument-hint: <issue-number>
 ---
 
@@ -10,10 +10,12 @@ Plan the work, get the plan approved, then implement it. No code is written unti
 
 ## Prerequisites
 
+Follow [../_shared/doc-paths.md](../_shared/doc-paths.md) for where documents live.
+
 Follow [../_shared/gh-prereq.md](../_shared/gh-prereq.md) first. Then check, and stop with a clear message if any fails:
 
-1. The input exists and is accepted, on the default branch. Read `intent/<issue#>-*.md` and check its `path`:
-   - `path: full`: `spec/<issue#>-*.md` must exist with `status: ready`. If not, tell the user to run `/design <issue#>`.
+1. The input exists and is accepted, on the default branch. Read `docs/sdlc/intent/<issue#>-*.md` and check its `path`:
+   - `path: full`: `docs/sdlc/spec/<issue#>-*.md` must exist with `status: ready`. If not, tell the user to run `/design <issue#>`.
    - `path: fast`: the intent itself is the spec and must have acceptance criteria. If it has none, tell the user to run `/plan <issue#>` and add them.
    - No intent file: tell the user to run `/plan <issue#>`.
 2. `docs/conventions/` exists. If not, tell the user to run `/setup`.
@@ -22,7 +24,7 @@ Follow [../_shared/gh-prereq.md](../_shared/gh-prereq.md) first. Then check, and
 
 ## Mode
 
-Look for `tasks/<parent-issue#>-*.md`.
+Look for `docs/sdlc/tasks/<parent-issue#>-*.md`.
 
 - Not found: **plan mode**.
 - Found, and its PR is not merged: tell the user the plan is awaiting approval and stop.
@@ -38,7 +40,7 @@ Look for `tasks/<parent-issue#>-*.md`.
    - how it is verified: the tests to write or pass, following `docs/conventions/testing.md`
    - which tasks it depends on, and whether it can run in parallel with others
 3. **Check coverage.** Every requirement (or acceptance criterion) is covered by at least one task, and every task traces back to one. Fix or flag gaps. Do not add work the spec does not call for. If the spec seems wrong or incomplete, record it as an open question and send it back to `/design` or `/plan`.
-4. **Write the plan** to `tasks/<issue#>-<slug>.md` using [template.md](template.md).
+4. **Write the plan** to `docs/sdlc/tasks/<issue#>-<slug>.md` using [template.md](template.md).
 5. **Create the task issues.** Confirm the list with the user first. Create one issue per task with `gh issue create`, with the `task` label (creating the label if missing) and the parent's milestone and project if it has them. Link each to the parent as a sub-issue with `gh api` (the sub-issues endpoint). If that fails, add a checklist of the task issues (`- [ ] #n`) to the parent issue body instead. Record each task's issue number in the plan.
 6. **Open the PR.** On a branch `tasks/<issue#>-<slug>`, commit the plan, open a PR that references the parent issue, and comment the link on the issue. A human approves the plan by merging. Do not start implementing in this PR or before it merges.
 
