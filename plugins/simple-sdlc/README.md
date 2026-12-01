@@ -20,14 +20,18 @@ For UAT deploys, the project needs a pipeline that deploys a pull request to UAT
 ```mermaid
 flowchart TD
     S0["Setup, once per project<br/>/sdlc:setup"] -.->|conventions for all steps| P
-    I(["GitHub issue"]) --> P["1 Plan<br/>spec and tasks"]
-    P --> Q{"Outcomes<br/>clear?"}
+    I(["GitHub issue"]) -->|"/simple-sdlc:run 42"| P
+
+    subgraph RUN["/simple-sdlc:run does steps 1 to 3"]
+        P["1 Plan<br/>spec and tasks"] --> Q{"Outcomes<br/>clear?"}
+        Q -->|yes| B["2 Build<br/>code and tests"]
+        B --> T["3 Test and deploy<br/>test locally, open PR, deploy to UAT"]
+    end
+
     Q -->|no| A["You answer, or send the<br/>questions to the issue"]
-    A -->|answers| P
-    Q -->|yes| B["2 Build<br/>code and tests"]
-    B --> T["3 Test and deploy<br/>test locally, open PR, deploy to UAT"]
+    A -->|"answers (run again if sent to the issue)"| P
     T --> U{"You test<br/>in UAT"}
-    U -->|fail: feedback| B
+    U -->|"fail: /simple-sdlc:run 42 what went wrong"| B
     U -->|pass| M(["You review and merge the PR"])
 ```
 
