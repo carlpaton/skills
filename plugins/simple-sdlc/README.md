@@ -15,6 +15,30 @@ There is no setup step here. Run `/sdlc:setup` from the `sdlc` plugin once per p
 
 For UAT deploys, the project needs a pipeline that deploys a pull request to UAT, such as the one from [`/gha:deploy`](../gha/README.md). Without one, the PR is opened and nothing is deployed.
 
+## Flow
+
+```mermaid
+flowchart TD
+    S0["Setup, once per project<br/>/sdlc:setup"] -.->|conventions for all steps| P
+    I(["GitHub issue"]) --> P["1 Plan<br/>spec and tasks"]
+    P --> Q{"Outcomes<br/>clear?"}
+    Q -->|no| A["You answer, or send the<br/>questions to the issue"]
+    A -->|answers| P
+    Q -->|yes| B["2 Build<br/>code and tests"]
+    B --> T["3 Test and deploy<br/>test locally, open PR, deploy to UAT"]
+    T --> U{"You test<br/>in UAT"}
+    U -->|fail: feedback| B
+    U -->|pass| M(["You review and merge the PR"])
+```
+
+`/simple-sdlc:run` takes an issue through steps 1 to 3. With UAT feedback, it adds tasks to the plan, then builds and deploys again on the same PR. A question about an unclear outcome can come up at any step, not only in Plan. It also stops when blocked (see [When you are needed](#when-you-are-needed)).
+
+| # | Step | Output | Command |
+|---|------|--------|---------|
+| 1 | Plan | `docs/simple-sdlc/plan-<issue#>-<slug>.md` | `/simple-sdlc:plan <issue>` |
+| 2 | Build | Code, tests and ticked tasks, committed locally | `/simple-sdlc:build <issue>` |
+| 3 | Test and deploy | One pull request, deployed to UAT, with UAT checks | `/simple-sdlc:test-deploy <issue>` |
+
 ## Usage
 
 ```
