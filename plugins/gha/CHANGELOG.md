@@ -2,6 +2,11 @@
 
 Changes to the `gha` plugin. Versions follow `version` in `.claude-plugin/plugin.json`.
 
+## 0.3.3
+
+- Changed: `/gha:deploy` writes new secret settings unquoted, `Key=$NAME`, and `/gha:secrets` stores a connection string used that way wrapped in double quotes. This replaces the 0.3.2 default, where the quotes were in the workflow. Quote one side only: both gives `""value""`, which cuts the string at the `;` again. A pipeline with `Key="$NAME"` can keep it with a raw secret, or remove the workflow quotes and set the secret again wrapped in quotes.
+- Changed: `/gha:secrets` checks how the workflows use a secret before choosing its format. A secret used any other way, such as through `az containerapp secret set` for a `secretref:`, is stored raw.
+
 ## 0.3.2
 
 - Fixed: `/gha:deploy` now writes secret settings in `environmentVariables` in double quotes, `Key="$NAME"`. Unquoted, a connection string containing `;` (such as an Azure Storage one) was cut at the first `;` by the shell, so the app got a truncated value and failed at startup. Existing pipelines with a secret connection string need the quotes added by hand.
